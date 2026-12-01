@@ -1,0 +1,333 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Local return asymptotics with unequal one-sided means]{Local return asymptotics for anisotropic random walks with unequal one-sided means}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G50, 60J10, 05C81}
+\keywords{anisotropic random walk, unequal one-sided means, return probability, variational homogenization, Tauberian theorem}
+
+\begin{document}
+
+\begin{abstract}
+Consider the nearest-neighbor random walk $C_n = (X_n, Y_n)$ on $\mathbb{Z}^2$ whose vertical step probability at height $j$ is $p_j \in (0, 1/2]$ and whose horizontal step probability is $1/2 - p_j$. Assume only Ces\`aro convergence $n^{-1} \sum_{j = 1}^n p_{\pm j}^{-1} \to 2 \gamma_\pm \in [2, \infty)$ with $\max(\gamma_+, \gamma_-) > 1$. We prove that $\mathbb{P}_o(C_{2n} = o) \sim A / n$ with $A = [2\pi p_0 (\sqrt{\gamma_+ - 1} + \sqrt{\gamma_- - 1})]^{-1}$ (while odd-time returns vanish). Neither a rate of Ces\`aro convergence, nor a uniform positive lower bound on $p_j$, nor a separate vertical parity-tail hypothesis is needed, and one of $\gamma_\pm$ may equal $1$. The proof combines horizontal Fourier inversion, uniform variational homogenization of one-dimensional half-line energies, an explicit exponential envelope bound on the resolvent derivative, an exact closed-form antiderivative for the scaled limit integral, and a monotone Laplace Tauberian argument keeping the bipartite lattice parity explicit.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $C_n = (X_n, Y_n)$ be the nearest-neighbor Markov chain on $\Z^2$ started at the origin $o = (0, 0)$ that moves from $(x, j)$ to $(x, j \pm 1)$ with probability $p_j$ each and to $(x \pm 1, j)$ with probability $q_j = 1/2 - p_j$ each. Write $u_n = \Pp_o(C_n = o)$, $m_j = p_j^{-1} \ge 2$, and $b_j = m_j - 2 \ge 0$. Assume only one-sided Ces\`aro convergence:
+\begin{equation}\label{eq:means}
+0 < p_j \le \tfrac{1}{2}, \qquad
+\frac{1}{n} \sum_{j = 1}^n \frac{1}{p_{\pm j}} \longrightarrow 2\gamma_\pm, \qquad
+1 \le \gamma_\pm < \infty.
+\end{equation}
+Set $a_\pm = \gamma_\pm - 1 \ge 0$.
+
+\begin{theorem}[Local return asymptotic with unequal one-sided means]\label{thm:main}
+Under~\eqref{eq:means}, if $\max(\gamma_+, \gamma_-) > 1$, then
+\begin{equation}\label{eq:main}
+u_{2n} \sim \frac{A}{n}, \qquad A = \frac{1}{2\pi p_0\bigl(\sqrt{\gamma_+ - 1} + \sqrt{\gamma_- - 1}\bigr)} \qquad (n \to \infty),
+\end{equation}
+and $u_{2n + 1} = 0$ for all $n \ge 0$.
+\end{theorem}
+
+The geometric origin of the harmonic-root constant $A$ is visible directly in the horizontal Fourier fiber at frequency $\theta \approx \sqrt{s}\, q$. At scale $\epsilon = \sqrt{s + h}$, the upper and lower half-lines homogenize into two independent continuum Sturm--Liouville problems meeting at the origin, contributing effective boundary conductances $\sqrt{2\gamma_+ + a_+ q^2}$ and $\sqrt{2\gamma_- + a_- q^2}$ that add in the denominator of the fiber Green function. Differentiating the Poissonized resolvent $U(s)$ with respect to $s$ produces an integrable scaled kernel $T(q) / D(q)^2$ admitting the exact antiderivative $\frac{1}{2}(q / D(q))'$, whose integral over $\R$ collapses to $(\sqrt{a_+} + \sqrt{a_-})^{-1}$. Because the reversible operator $P$ is bipartite ($J P J = -P$), the continuous-time return asymptotic $H(t) \sim A / t$ transfers directly to even discrete times $u_{2n} \sim A / n$ with no vertical parity assumption.
+
+Cs\'aki and F\"oldes~\cite[Section~4, Question~9]{survey} ask for the unequal-means return asymptotic under the stronger rate assumption $n^{-1}\sum_{j = 1}^n p_{\pm j}^{-1} = 2\gamma_\pm + o(n^{-\eta})$ ($\eta > 1/2$). Previously, Cs\'aki, Cs\"org\H{o}, F\"oldes, and R\'ev\'esz~\cite[Lemma~3.1]{stronglimit} proved $u_{2n} \sim (4\pi p_0 \sqrt{\gamma - 1}\, n)^{-1}$ for periodic environments, while Cs\'aki and F\"oldes~\cite[Theorem~3.1]{hphc} proved $u_{2n} \sim 2 / (\pi n)$ for the specific half-plane half-comb $(\gamma_+, \gamma_-, p_0) = (2, 1, 1/4)$. In the equal-means nonperiodic setting,~\cite[Theorem~1.1]{localtime} established the periodic formula using Stenlund's local limit theorem~\cite{stenlund} (see also~\cite{dualmedium} for dual-medium diffusion limits), but that method requires equal means, a rate $\eta > 1/2$, uniform ellipticity $\inf_j p_j > 0$, and an additional vertical parity-tail hypothesis, so it does not cover unequal one-sided means or unbounded inverse probabilities. Theorem~\ref{thm:main} resolves Question~9 under Ces\`aro convergence~\eqref{eq:means} alone, permitting $\inf_j p_j = 0$ and one degenerate side $\gamma_- = 1$ without imposing a reflecting boundary. Figure~\ref{fig:constant} displays the coefficient surface $A(\gamma_+, \gamma_-)$, and Table~\ref{tab:notation} summarizes our notation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_return_constant_surface.pdf}
+\caption{Exact return coefficient $A$ in~\eqref{eq:main} at $p_0 = 1/4$. (a) Contours across $(\gamma_+, \gamma_-)$ (excluding the corner $(1, 1)$). (b) Sections along the degenerate boundary $\gamma_- = 1$ and the equal-means diagonal $\gamma_+ = \gamma_-$, where the boundary constant is twice the diagonal constant.}
+\label{fig:constant}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (implicit constants depend only on the fixed environment).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$C_n = (X_n, Y_n), o, u_n$ & Planar walk from $o = (0, 0)$ and return probability $\Pp_o(C_n = o)$ \\
+$p_j, q_j, m_j, b_j$ & Vertical prob $p_j$, horizontal prob $1/2 - p_j$, $m_j = p_j^{-1}$, $b_j = m_j - 2 \ge 0$ \\
+$\gamma_\pm, a_\pm, A$ & One-sided means in~\eqref{eq:means}, $a_\pm = \gamma_\pm - 1$, constant in~\eqref{eq:main} \\
+$s, \theta, h(\theta), q$ & Laplace variable $s > 0$, Fourier angle $\theta$, $h = 1 - \cos\theta$, scaled frequency $\theta / \sqrt{s}$ \\
+$\mathcal{E}_b(s, h), E_\pm, E(s, h)$ & Half-line variational energies and full energy $s m_0 + h b_0 + E_+ + E_-$ \\
+$Q_{s, h}(f), f^{s, h}, E_s$ & Full quadratic form, unique minimizer with $f_0 = 1$, derivative $\partial_s E$ \\
+$r_s, \kappa$ & Exponential envelope $r_s = 1 + s - \sqrt{s(s + 2)} = \ee^{-\kappa}$ ($\cosh\kappa = 1 + s$) \\
+$P, P_\theta, L_{s, h}$ & Transition operator on $\ell^2(\Z^2, m)$, Fourier fiber, weighted form operator \\
+$H(t), U(s), \nu, J$ & Continuous-time return $\ee^{t(P - I)}(o, o)$, Laplace transform, spectral law, checkerboard $J$ \\
+$D_r(q), D(q), T(q)$ & Scaled limits of $E(s r, h_s) / \sqrt{s}$, $D_1(q)$, and $\sqrt{s}\, E_s(s, h_s)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Uniform half-line homogenization and derivative envelope}\label{sec:energy}
+
+For a nonnegative sequence $(b_j)_{j \ge 1}$ with $n^{-1} \sum_{j = 1}^n b_j \to \beta < \infty$ and parameters $s > 0$, $h \ge 0$, define
+\begin{equation}\label{eq:halfenergy}
+\mathcal{E}_b(s, h) = \inf_{f_0 = 1} \left\{\sum_{j = 0}^\infty (f_{j + 1} - f_j)^2 + \sum_{j = 1}^\infty \bigl[2 s + (s + h) b_j\bigr] f_j^2\right\}.
+\end{equation}
+Because the quadratic form is strictly coercive on the free coordinates ($2 s \sum_{j \ge 1} f_j^2$) and truncation to $[0, 1]$ lowers energy, a unique minimizer exists and takes values in $[0, 1]$.
+
+\begin{lemma}[Uniform half-line homogenization]\label{lem:homogenization}
+As $\epsilon \downarrow 0$,
+\begin{equation}\label{eq:halfscale}
+\frac{\mathcal{E}_b(\epsilon^2 \lambda, \epsilon^2(1 - \lambda))}{\epsilon} - \sqrt{\beta + 2\lambda} \longrightarrow 0
+\end{equation}
+uniformly for $\lambda \in (0, 1]$, including sequences $\lambda \to 0$ and the degenerate case $\beta = 0$.
+\end{lemma}
+
+\begin{proof}
+Ces\`aro convergence and $b_j \ge 0$ give $\sum_{j = 1}^n b_j \le K n$ for some $K < \infty$. Consequently, the measures $\mu_\epsilon = \epsilon \sum_{j = 1}^\infty b_j \delta_{\epsilon j}$ converge weakly to $\beta\,\dd x$ on every compact interval $[0, R]$, and summation by parts yields $\epsilon \sum_{j = 1}^\infty b_j \ee^{-2 k \epsilon j} \to \beta / (2 k)$ for every $k > 0$.
+
+Take any sequence $\epsilon \downarrow 0$ and $\lambda \to \lambda_0 \in [0, 1]$, and put $c = \beta + 2\lambda_0$. Testing $f_j = \ee^{-k \epsilon j}$ in~\eqref{eq:halfenergy} gives $\limsup \mathcal{E}_b / \epsilon \le k / 2 + c / (2 k)$; choosing $k = \sqrt{c}$ when $c > 0$ (or letting $k \downarrow 0$ when $c = 0$) proves the upper bound and also yields a uniform energy bound via $k = 1$.
+
+For the lower bound, linearly interpolate the minimizers at $x = \epsilon j$ to obtain $F_\epsilon$ with $F_\epsilon(0) = 1$ and $\int_0^R |F_\epsilon'|^2\,\dd x \le \epsilon^{-1} \sum_{j \ge 0} (f_{j + 1} - f_j)^2 \le C$. Extracting a diagonal subsequence converging uniformly and weakly in $H^1([0, R])$ on every compact $[0, R]$ to a limit $F$ with $F(0) = 1$, weak convergence of $\mu_\epsilon$ (together with $b_n = o(n)$, ruling out endpoint atoms) and weak $L^2$ lower semicontinuity give
+\[
+\liminf \frac{\mathcal{E}_b}{\epsilon} \ge \int_0^R (F'^2 + c F^2)\,\dd x.
+\]
+For $c > 0$, expanding $F = g + v$ around $g(x) = \cosh(\sqrt{c}(R - x)) / \cosh(\sqrt{c} R)$ (with $v(0) = 0$) gives $\int_0^R (F'^2 + c F^2)\,\dd x \ge \sqrt{c}\tanh(\sqrt{c} R) \to \sqrt{c}$ as $R \to \infty$; for $c = 0$, the lower bound $0$ is immediate. By compactness of $[0, 1]$, convergence is uniform in $\lambda \in (0, 1]$.
+\end{proof}
+
+Applying Lemma~\ref{lem:homogenization} to $b_{\pm j} = m_{\pm j} - 2$ (whose Ces\`aro means are $\beta_\pm = 2 a_\pm$), define the full energy
+\begin{equation}\label{eq:fullenergy}
+E(s, h) = s m_0 + h b_0 + E_+(s, h) + E_-(s, h) = \inf_{f_0 = 1} Q_{s, h}(f),
+\end{equation}
+where $Q_{s, h}(f) = \sum_{j \in \Z} (f_{j + 1} - f_j)^2 + \sum_{j \in \Z} (s m_j + h b_j) f_j^2$. Then $E$ is nondecreasing in $(s, h)$ and concave in $s$. Uniformly as $t = s + h \downarrow 0$,
+\begin{equation}\label{eq:fullscale}
+\frac{E(s, h)}{\sqrt{t}} = \sqrt{2 a_+ + 2 s / t} + \sqrt{2 a_- + 2 s / t} + o(1).
+\end{equation}
+Because $a_+ + a_- > 0$,~\eqref{eq:fullscale} and monotonicity provide a constant $c_0 > 0$ depending only on the environment such that
+\begin{equation}\label{eq:energy-lower}
+E(s, h) \ge c_0 \sqrt{s + h} \qquad (0 < s \le 1,\; 0 \le h \le 2).
+\end{equation}
+
+\begin{lemma}[Exponential envelope and uniform derivative bound]\label{lem:derivative}
+Let $f = f^{s, h}$ minimize $Q_{s, h}$ with $f_0 = 1$, and put $r_s = 1 + s - \sqrt{s(s + 2)} \in (0, 1)$. Then
+\begin{equation}\label{eq:envelope}
+0 \le f_j \le r_s^{|j|} \quad (j \in \Z), \qquad E_s(s, h) = \sum_{j \in \Z} m_j f_j^2.
+\end{equation}
+Moreover, if $\sum_{j = 1}^n m_{\pm j} \le K_\pm n$ for all $n \ge 1$, then for all $0 < s \le 1$ and $h \ge 0$,
+\begin{equation}\label{eq:derivative-bound}
+E_s(s, h) \le m_0 + (K_+ + K_-)\frac{r_s^2}{1 - r_s^2} \le \frac{C_0}{\sqrt{s}}, \qquad C_0 = m_0 + \frac{K_+ + K_-}{2\sqrt{2}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j \ne 0$, the minimizer satisfies $(2 + s m_j + h b_j) f_j = f_{j - 1} + f_{j + 1}$ with $s m_j + h b_j \ge 2 s$, while $r_s^{|j|}$ satisfies the equality at constant potential $2 s$. Since both sequences vanish at infinity, the discrete maximum principle yields $0 \le f_j \le r_s^{|j|}$. For $s'$ near $s > 0$, minimizers are uniformly dominated by $r_{s / 2}^{|j|}$, so uniqueness of the Euler solution implies $f_j^{s', h} \to f_j^{s, h}$ pointwise, and dominated convergence (using $\sum m_j r_{s / 2}^{2 |j|} < \infty$) shows $M(s') = \sum m_j (f_j^{s', h})^2 \to M(s)$. Testing each energy at the other minimizer gives $d M(s + d) \le E(s + d, h) - E(s, h) \le d M(s)$ for $d > 0$ (and similarly for $d < 0$), proving $E_s(s, h) = M(s)$.
+
+Summation by parts gives $\sum_{j \ge 1} m_{\pm j} x^j = (1 - x) \sum_{n \ge 1} (\sum_{j = 1}^n m_{\pm j}) x^n \le K_\pm x / (1 - x)$ for $x \in (0, 1)$. Setting $x = r_s^2 = \ee^{-2\kappa}$ with $\cosh\kappa = 1 + s$ gives
+\[
+\frac{r_s^2}{1 - r_s^2} = \frac{1}{2 \ee^\kappa \sinh\kappa} \le \frac{1}{2\sqrt{2 s}},
+\]
+and $m_0 \le m_0 / \sqrt{s}$ for $s \le 1$ completes~\eqref{eq:derivative-bound}.
+\end{proof}
+
+\section{Fourier resolvent derivative and proof of Theorem~\ref{thm:main}}\label{sec:resolvent}
+
+With vertex weights $m_j = p_j^{-1}$, vertical edges have conductance $1$ and horizontal edges have conductance $b_j / 2$, so the transition operator $P$ is a self-adjoint contraction on $\ell^2(\Z^2, m)$ (even when $\inf_j p_j = 0$). Set $H(t) = \ee^{t(P - I)}(o, o) = \ee^{-t} \sum_{n = 0}^\infty (t^n / n!) u_n$ and $U(s) = \int_0^\infty \ee^{-s t} H(t)\,\dd t$. The horizontal Fourier fiber $(P_\theta g)_j = p_j(g_{j - 1} + g_{j + 1}) + (1 - 2 p_j)\cos\theta\, g_j$ satisfies $m_j((s + I - P_\theta) g)_j = (L_{s, h} g)_j$, where $L_{s, h} g = -\Delta g + (s m_j + h b_j) g_j$ ($h = 1 - \cos\theta$) has quadratic form $Q_{s, h}$. Because $g = L_{s, h}^{-1} \one_{\{0\}}$ has finite energy, it lies in $\ell^2(\Z, m)$ and satisfies $(s + I - P_\theta) g = \one_{\{0\}} / m_0$, with $g_0 = 1 / E(s, h)$. Fourier inversion and Lemma~\ref{lem:derivative} therefore give
+\begin{equation}\label{eq:Uprime}
+U(s) = \frac{m_0}{2\pi} \int_{-\pi}^{\pi} \frac{\dd\theta}{E(s, h(\theta))}, \qquad
+-s U'(s) = \frac{m_0}{2\pi} \int_{-\pi}^{\pi} \frac{s E_s(s, h(\theta))}{E(s, h(\theta))^2}\,\dd\theta.
+\end{equation}
+
+\begin{proposition}[Exact resolvent-derivative limit]\label{prop:resolvent-limit}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+\lim_{s \downarrow 0} \bigl(-s U'(s)\bigr) = A.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $q \in \R$ and $r > 0$, and put $h_s = h(\sqrt{s}\, q)$. Since $h_s / s \to q^2 / 2$,~\eqref{eq:fullscale} gives
+\begin{equation}\label{eq:Dlimit}
+\frac{E(s r, h_s)}{\sqrt{s}} \longrightarrow D_r(q) := \sqrt{2\gamma_+ r + a_+ q^2} + \sqrt{2\gamma_- r + a_- q^2}.
+\end{equation}
+Because $r \mapsto E(s r, h_s) / \sqrt{s}$ is concave in $r$ (at fixed $h_s$), one-sided difference quotients at $r = 1$ converge to the derivative of the limit, giving
+\begin{equation}\label{eq:Tlimit}
+\sqrt{s}\, E_s(s, h_s) \longrightarrow T(q) := \frac{\gamma_+}{\sqrt{2\gamma_+ + a_+ q^2}} + \frac{\gamma_-}{\sqrt{2\gamma_- + a_- q^2}}.
+\end{equation}
+On $|\theta| \le \pi$, $h(\theta) \ge 2\theta^2 / \pi^2$, so~\eqref{eq:energy-lower} and~\eqref{eq:derivative-bound} bound the rescaled integrand under $\theta = \sqrt{s}\, q$ by $C / (1 + q^2)$, uniformly in $s \in (0, 1]$. By dominated convergence, with $D(q) = D_1(q)$,
+\[
+\lim_{s \downarrow 0} \bigl(-s U'(s)\bigr) = \frac{m_0}{2\pi} \int_{-\infty}^{\infty} \frac{T(q)}{D(q)^2}\,\dd q.
+\]
+Direct differentiation verifies $D(q) - q D'(q) = 2 T(q)$, and hence
+\[
+\frac{T(q)}{D(q)^2} = \frac{1}{2}\frac{\dd}{\dd q}\!\left(\frac{q}{D(q)}\right).
+\]
+Since $\sqrt{a_+} + \sqrt{a_-} > 0$, $\lim_{q \to \pm\infty} q / D(q) = \pm (\sqrt{a_+} + \sqrt{a_-})^{-1}$, so the integral equals $(\sqrt{a_+} + \sqrt{a_-})^{-1}$ (including when $a_+ = 0$ or $a_- = 0$). Multiplying by $m_0 / (2\pi) = (2\pi p_0)^{-1}$ yields $A$.
+\end{proof}
+
+\begin{lemma}[Monotone Laplace Tauberian theorem]\label{lem:tauberian}
+If $H : [0, \infty) \to [0, \infty)$ is locally integrable, nonincreasing, and satisfies $s \int_0^\infty \ee^{-s t} t H(t)\,\dd t \to A \in (0, \infty)$ as $s \downarrow 0$, then $H(t) \sim A / t$ as $t \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Set $V(T) = \int_0^T t H(t)\,\dd t$ and define $\mu_T(B) = T^{-1} \int_{T B} \dd V(t)$ on $[0, \infty)$. For every $a > 0$,
+\[
+\int_0^\infty \ee^{-a x}\,\dd\mu_T(x) \longrightarrow \frac{A}{a} \qquad (T \to \infty),
+\]
+which bounds $\mu_T([0, R])$ uniformly and controls tails via $\ee^{-a R / 2} \int_0^\infty \ee^{-a x / 2}\,\dd\mu_T(x)$. Every sequence $T \to \infty$ thus has a vaguely convergent subsequence whose limit has Laplace transform $A / a$ and therefore equals $A\,\dd x$ (by polynomial moment uniqueness on $[0, 1]$ after weighting by $\ee^{-x}$ and setting $y = \ee^{-x}$). Hence $V(T) / T = \mu_T([0, 1]) \to A$. For any $b > 1$, monotonicity gives
+\[
+V(b T) - V(T) \le \frac{b^2 - 1}{2} T^2 H(T), \qquad V(T) - V(T / b) \ge \frac{1 - b^{-2}}{2} T^2 H(T),
+\]
+whence $2 A / (b + 1) \le \liminf T H(T) \le \limsup T H(T) \le 2 A b / (b + 1)$; letting $b \downarrow 1$ gives $H(t) \sim A / t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\nu$ be the spectral probability measure of the self-adjoint contraction $P$ at $e_o = \one_{\{o\}} / \sqrt{m_0} \in \ell^2(\Z^2, m)$, so $u_n = \int_{-1}^1 \lambda^n\,\dd\nu(\lambda)$ and $H(t) = \int_{-1}^1 \ee^{-t(1 - \lambda)}\,\dd\nu(\lambda)$. Then $H$ is nonnegative and nonincreasing, and $-U'(s) = \int_0^\infty \ee^{-s t} t H(t)\,\dd t$, so Proposition~\ref{prop:resolvent-limit} and Lemma~\ref{lem:tauberian} give $H(t) \sim A / t$.
+
+Under the checkerboard involution $(J g)(x, j) = (-1)^{x + j} g(x, j)$, we have $J P J = -P$ and $J e_o = e_o$, so $\nu$ is symmetric under $\lambda \mapsto -\lambda$. Consequently $u_{2n + 1} = 0$ and $u_{2n} = 2 \int_{(0, 1]} \lambda^{2n}\,\dd\nu(\lambda)$. Putting $H_+(t) = \int_{(0, 1]} \ee^{-t(1 - \lambda)}\,\dd\nu(\lambda)$, the omitted part on $[-1, 0]$ is at most $\ee^{-t}$, so $H_+(t) \sim A / t$. For any $\delta \in (0, 1)$ and $\lambda \in [1 - \delta, 1]$, we have $\ee^{-2n(1 - \lambda)/(1 - \delta)} \le \lambda^{2n} \le \ee^{-2n(1 - \lambda)}$, while $(0, 1 - \delta)$ contributes $O((1 - \delta)^{2n})$ to both integrals. Thus $(1 - \delta) A \le \liminf n u_{2n} \le \limsup n u_{2n} \le A$; letting $\delta \downarrow 0$ completes the proof.
+\end{proof}
+
+As an immediate consequence, summing $u_{2n} \sim A / n$ shows that the truncated Green function obeys $\sum_{k = 0}^N u_k \sim A \log N$ and the walk is recurrent.
+
+\section{Exact half-line formulas, sharpness checks, and computations}\label{sec:examples}
+
+When $m_j = m_+$ for $j \ge 1$ and $m_j = m_-$ for $j \le -1$, writing $v_\sigma = s m_\sigma + h(m_\sigma - 2)$ and $k(v) = \frac{1}{2}(\sqrt{v(v + 4)} - v)$ gives the exact closed form
+\begin{equation}\label{eq:exactconstant}
+E(s, h) = s m_0 + h b_0 + k(v_+) + k(v_-), \qquad k'(v) = \frac{1}{2}\!\left(\frac{v + 2}{\sqrt{v(v + 4)}} - 1\right).
+\end{equation}
+Several structural features stand out directly from~\eqref{eq:main} and~\eqref{eq:exactconstant}:
+\begin{itemize}
+\item For fixed $S = a_+ + a_- > 0$ and $p_0$, the inequality $\sqrt{S} \le \sqrt{a_+} + \sqrt{a_-} \le \sqrt{2 S}$ places $A$ strictly between $(2\pi p_0 \sqrt{2 S})^{-1}$ (equal means) and $(2\pi p_0 \sqrt{S})^{-1}$ (one mean equal to $1$). Thus averaging the two means understates $A$: at $(\gamma_+, \gamma_-, p_0) = (2, 4, 1/4)$, $A = 2 / (\pi(1 + \sqrt{3})) \approx 0.233019$, whereas the equal-mean formula at $\gamma = 3$ gives $1 / (\pi\sqrt{2}) \approx 0.225079$.
+\item Unbounded inverse probabilities are included directly: setting $m_j = 4$ for $j \ge 0$ and $m_{-j} = 8 + j^{1/4} \one_{\{j = 16^k,\, k \ge 0\}}$ ($j \ge 1$) gives $\inf_j p_j = 0$ with $(\gamma_+, \gamma_-) = (2, 4)$ and the exact same limit $A = 2 / (\pi(1 + \sqrt{3}))$.
+\item The exclusion $\max(\gamma_+, \gamma_-) > 1$ is necessary: the standard comb ($p_0 = 1/4$, $p_j = 1/2$ for $j \ne 0$) has $\gamma_+ = \gamma_- = 1$ and $u_{2n} \sim \sqrt{2} / (\Gamma(1/4) n^{3/4})$ (via $G(w) = \sqrt{2} / \sqrt{1 - w + \sqrt{1 - w}}$ from~\cite[p.~331]{bertacchi}, twice the printed value in~\cite[Equation~(23)]{survey}).
+\end{itemize}
+
+The standalone Python script \texttt{verify\_exact.py} archived in the public repository audits~\eqref{eq:exactconstant}, the antiderivative identity $D(q) - q D'(q) = 2 T(q)$ and limit integral across six $(\gamma_+, \gamma_-)$ pairs, the exponential envelope $f_j \le r_s^{|j|}$ against finite tridiagonal solves, exact rational two-dimensional propagation versus exact Fourier quadrature through step $12$, the standard comb exact rational coefficients ($u_2 = 3/8$, $u_4 = 31/128$), and direct quadrature of $-s U'(s)$ at $s = 10^{-6}$. Figures~\ref{fig:returns} and~\ref{fig:fibers} present deterministic boundary-free real-space Markov evolution on $[-400, 400]^2$ through $n = 400$ (including the unbounded-weight environment above) and exact Fourier-fiber profiles illustrating the additive half-line boundary conductances $E_\pm(0, h) / \sqrt{2 h} \to \sqrt{a_\pm}$. Convergence rates, full spatial local limit theorems, and the two-means-one regime $\gamma_+ = \gamma_- = 1$ remain open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_direct_markov_evolution_convergence.pdf}
+\caption{Direct boundary-free real-space evolution of $n u_{2n}$ for $1 \le n \le 400$ at $p_0 = 1/4$: constant halves $(2, 4)$, degenerate lower half-plane $(3, 1)$, and the unbounded sparse environment with $\inf_j p_j = 0$ and means $(2, 4)$. Ratios to $A$ at $n = 400$ are $1.006904$, $0.982118$, and $1.001160$.}
+\label{fig:returns}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_fourier_fiber_spectral_profile.pdf}
+\caption{Exact Fourier-fiber profiles for constant halves $(2, 4)$ and $p_0 = 1/4$. (a,b) Return kernels $\widehat{P}_{2n}(\theta)$ at $2n \in \{16, 64, 256\}$. (c) Half-line conductances $E_\pm(0, h) / \sqrt{2 h}$ approaching $1$, $\sqrt{3}$, and their sum $1 + \sqrt{3}$.}
+\label{fig:fibers}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the anisotropic random-walk program and Question~9 of E.~Cs\'aki and A.~F\"oldes~\cite{survey,localtime,hphc}. Prior periodic, balanced, and dual-medium results appear in~\cite{stronglimit,stenlund,dualmedium}, and exact comb generating functions appear in~\cite{bertacchi}. While the equal-means and half-plane half-comb formulas are prior work, the uniform half-line homogenization (Lemma~\ref{lem:homogenization}), the $h$-independent resolvent-derivative envelope (Lemma~\ref{lem:derivative}), the exact closed-form antiderivative limit (Proposition~\ref{prop:resolvent-limit}), and the general unequal-means return theorem under Ces\`aro convergence alone without uniform ellipticity or parity assumptions (Theorem~\ref{thm:main}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/anisotropic-return-unequal-means}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify\_exact.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{survey,hphc,localtime}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample and edge-case analysis on small and boundary cases (including $\gamma_- = 1$, sparse unbounded inverse probabilities with $\inf_j p_j = 0$, and the excluded $\gamma_+ = \gamma_- = 1$ comb regime), exact rational and spectral Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as using only the logarithmic divergence of $U(s)$ without differentiating, omitting the bipartite factor of $2$, or averaging $\gamma_\pm$ arithmetically) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{survey,hphc,bertacchi}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational Markov propagation with double-precision tridiagonal solves and adaptive quadrature (tolerance $10^{-12}$) across exact finite-time steps ($n \le 12$), boundary-free real-space evolution ($n \le 400$), tridiagonal grids ($L \le 1200$), and closed-form resolvent-derivative checks down to $s = 10^{-6}$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{survey}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Some open questions about the anisotropic random walks},
+Entropy \textbf{26} (2024), 1082,
+\href{https://doi.org/10.3390/e26121082}{doi:10.3390/e26121082}.
+
+\bibitem{localtime}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{On the local time of anisotropic random walk on $\mathbb{Z}^2$},
+J. Theor. Probab. \textbf{37} (2024), 1654--1673,
+\href{https://doi.org/10.1007/s10959-023-01297-y}{doi:10.1007/s10959-023-01297-y}.
+
+\bibitem{hphc}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{On the local time of the half-plane half-comb walk},
+J. Theor. Probab. \textbf{35} (2022), 1247--1261,
+\href{https://doi.org/10.1007/s10959-020-01065-2}{doi:10.1007/s10959-020-01065-2}.
+
+\bibitem{bertacchi}
+D.~Bertacchi and F.~Zucca,
+\emph{Uniform asymptotic estimates of transition probabilities on combs},
+J. Aust. Math. Soc. \textbf{75} (2003), 325--353,
+\href{https://doi.org/10.1017/S1446788700008144}{doi:10.1017/S1446788700008144}.
+
+\bibitem{stronglimit}
+E.~Cs\'aki, M.~Cs\"org\H{o}, A.~F\"oldes, and P.~R\'ev\'esz,
+\emph{Strong limit theorems for anisotropic random walks on $\mathbb{Z}^2$},
+Period. Math. Hungar. \textbf{67} (2013), 71--94.
+
+\bibitem{stenlund}
+M.~Stenlund,
+\emph{A local limit theorem for random walks in balanced environments},
+Electron. Commun. Probab. \textbf{18} (2013), no.~19, 1--13,
+\href{https://doi.org/10.1214/ECP.v18-2336}{doi:10.1214/ECP.v18-2336}.
+
+\bibitem{dualmedium}
+C.~C.~Heyde, M.~Westcott, and E.~R.~Williams,
+\emph{The asymptotic behavior of a random walk on a dual-medium lattice},
+J. Stat. Phys. \textbf{28} (1982), 375--380,
+\href{https://doi.org/10.1007/BF01012611}{doi:10.1007/BF01012611}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
